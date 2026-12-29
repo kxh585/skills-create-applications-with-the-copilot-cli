@@ -1,4 +1,4 @@
-const { add, subtract, multiply, divide } = require('../calculator');
+const { add, subtract, multiply, divide, modulo, power, squareRoot } = require('../calculator');
 
 describe('add', () => {
   test('2 + 3 = 5', () => expect(add(2, 3)).toBe(5));
@@ -37,5 +37,40 @@ describe('divide', () => {
   });
   test('zero divided by zero throws', () => {
     expect(() => divide(0, 0)).toThrow('division by zero');
+  });
+});
+
+describe('modulo', () => {
+  test('5 % 2 = 1', () => expect(modulo(5, 2)).toBe(1));
+  test('evenly divisible gives zero', () => expect(modulo(10, 5)).toBe(0));
+  test('dividend smaller than divisor', () => expect(modulo(2, 5)).toBe(2));
+  test('negative dividend keeps its sign', () => expect(modulo(-5, 2)).toBe(-1));
+  test('negative divisor', () => expect(modulo(5, -2)).toBe(1));
+  test('handles decimals', () => expect(modulo(5.5, 2)).toBeCloseTo(1.5));
+  test('zero modulo a number is zero', () => expect(modulo(0, 3)).toBe(0));
+  test('modulo by zero throws a clear error', () => {
+    expect(() => modulo(5, 0)).toThrow('modulo by zero');
+  });
+});
+
+describe('power', () => {
+  test('2 ^ 3 = 8', () => expect(power(2, 3)).toBe(8));
+  test('exponent of zero gives one', () => expect(power(5, 0)).toBe(1));
+  test('exponent of one is identity', () => expect(power(5, 1)).toBe(5));
+  test('zero to the zero is one', () => expect(power(0, 0)).toBe(1));
+  test('negative exponent gives a fraction', () => expect(power(2, -2)).toBe(0.25));
+  test('negative base with odd exponent', () => expect(power(-2, 3)).toBe(-8));
+  test('negative base with even exponent', () => expect(power(-2, 2)).toBe(4));
+  test('fractional exponent is a root', () => expect(power(9, 0.5)).toBe(3));
+});
+
+describe('squareRoot', () => {
+  test('√16 = 4', () => expect(squareRoot(16)).toBe(4));
+  test('√0 = 0', () => expect(squareRoot(0)).toBe(0));
+  test('√1 = 1', () => expect(squareRoot(1)).toBe(1));
+  test('non-perfect square', () => expect(squareRoot(2)).toBeCloseTo(1.41421356));
+  test('decimal input', () => expect(squareRoot(0.25)).toBe(0.5));
+  test('negative number throws a clear error', () => {
+    expect(() => squareRoot(-4)).toThrow('square root of a negative number');
   });
 });
